@@ -6,9 +6,12 @@
 
 ## Groep
 
-- Lid 1 .....
-- Lid 2 .....
-- Lid 3 .....
+**ROC Amstellant - AA Software Developer 25B**
+- Aaron
+- Ruzgar
+- Stefan
+- Zaland
+- Trystan
 
 ## Het project
 
