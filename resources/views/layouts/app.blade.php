@@ -15,8 +15,20 @@
             </a>
             <nav class="menu">
                 <a href="{{ route('home') }}" @class(['actief' => request()->routeIs('home', 'kenteken.*')])>Kentekencheck</a>
-                <a href="{{ route('favorieten') }}" @class(['actief' => request()->routeIs('favorieten')])>Favorieten</a>
+                @auth
+                    <a href="{{ route('favorieten') }}" @class(['actief' => request()->routeIs('favorieten')])>Favorieten</a>
+                @endauth
                 <a href="{{ route('uitleg') }}" @class(['actief' => request()->routeIs('uitleg')])>Hoe wij rekenen</a>
+                @auth
+                    <span class="menu-naam" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit">Uitloggen</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" @class(['actief' => request()->routeIs('login')])>Inloggen</a>
+                    <a href="{{ route('register') }}" @class(['actief' => request()->routeIs('register')])>Registreren</a>
+                @endauth
             </nav>
         </div>
     </header>

@@ -19,7 +19,7 @@ Solutores Kentekencheck is een Nederlandstalige webapplicatie, gebouwd met PHP e
 
 Op basis van die gegevens schat de app twee bedragen. De **verkoopwaarde** gaat uit van de catalogusprijs, met afschrijving op leeftijd en correcties voor onder andere brandstof, tellerstand en APK. De **inkoopwaarde** is wat Solutores zou bieden: de verkoopwaarde min marge en opknapkosten. Elke berekening wordt stap voor stap uitgelegd.
 
-Bezoekers kunnen auto's als favoriet bewaren zonder account. Alle percentages van de formule staan in `config/waardebepaling.php` en zijn eenvoudig aan te passen.
+Met een optioneel account kun je auto's als favoriet bewaren. Zonder account kun je alles opzoeken, maar niets opslaan. Alle percentages van de formule staan in `config/waardebepaling.php` en zijn eenvoudig aan te passen.
 
 ## Installatie
 

@@ -3,33 +3,18 @@
 namespace Tests\Feature;
 
 use App\Models\Favoriet;
+use App\Models\User;
 use App\Services\Kenteken;
 use App\Services\Waardebepaling;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Tests\FaketRdw;
 use Tests\TestCase;
 
 class KentekenTest extends TestCase
 {
-    use RefreshDatabase;
-
-    private function fakeRdw(bool $gevonden = true): void
-    {
-        $voertuig = [
-            'kenteken' => 'GZ999X', 'merk' => 'RENAULT', 'handelsbenaming' => 'CLIO',
-            'voertuigsoort' => 'Personenauto', 'catalogusprijs' => '20000',
-            'datum_eerste_toelating' => now()->subYears(3)->format('Ymd'),
-            'vervaldatum_apk' => now()->addYear()->format('Ymd'), 'tellerstandoordeel' => 'Logisch',
-        ];
-
-        Http::fake([
-            'opendata.rdw.nl/resource/m9d7-ebf2.json*' => Http::response($gevonden ? [$voertuig] : []),
-            'opendata.rdw.nl/resource/8ys7-d773.json*' => Http::response([
-                ['brandstof_volgnummer' => '1', 'brandstof_omschrijving' => 'Benzine'],
-            ]),
-        ]);
-    }
+    use FaketRdw, RefreshDatabase;
 
     public function test_kenteken_normaliseren_en_opmaken(): void
     {
@@ -74,13 +59,16 @@ class KentekenTest extends TestCase
     public function test_favoriet_opslaan_en_verwijderen(): void
     {
         $this->fakeRdw();
+        $user = User::factory()->create();
+        $this->actingAs($user);
 
+        $this->get('/kenteken/GZ999X')->assertSee('☆ Bewaar als favoriet');
         $this->post('/favorieten/GZ999X')->assertRedirect();
-        $this->assertSame(1, Favoriet::count());
-        $id = Favoriet::first()->bezoeker_id;
+        $this->assertSame(1, $user->favorieten()->count());
 
-        $this->withCookie('solutores_bezoeker', $id)->get('/favorieten')->assertSee('GZ-999-X');
-        $this->withCookie('solutores_bezoeker', $id)->delete('/favorieten/GZ999X')->assertRedirect();
+        $this->get('/kenteken/GZ999X')->assertSee('★ In favorieten');
+        $this->get('/favorieten')->assertSee('GZ-999-X');
+        $this->delete('/favorieten/GZ999X')->assertRedirect();
         $this->assertSame(0, Favoriet::count());
     }
 

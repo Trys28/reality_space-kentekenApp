@@ -17,11 +17,18 @@
         <p class="sub">{{ $v['voertuigsoort'] ?? '' }} · {{ ucfirst(strtolower($v['eerste_kleur'] ?? '')) }}
             · eerste toelating {{ $datum($v['datum_eerste_toelating'] ?? null) }}</p>
     </div>
+    @auth
     <form method="POST" action="{{ route($isFavoriet ? 'favorieten.verwijderen' : 'favorieten.opslaan', $kenteken) }}">
         @csrf
         @if ($isFavoriet) @method('DELETE') @endif
         <button class="knop knop-rand" type="submit">{{ $isFavoriet ? '★ In favorieten' : '☆ Bewaar als favoriet' }}</button>
     </form>
+    @else
+    <div class="favoriet-gast">
+        <button class="knop knop-rand" type="button" disabled aria-describedby="favoriet-uitleg">☆ Bewaar als favoriet</button>
+        <p class="klein" id="favoriet-uitleg"><a href="{{ route('login', ['kenteken' => $kenteken]) }}">Log in</a> om auto's als favoriet te bewaren</p>
+    </div>
+    @endauth
 </section>
 
 @if ($schatting)

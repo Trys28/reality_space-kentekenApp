@@ -3,10 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Favoriet extends Model
 {
     protected $table = 'favorieten';
 
-    protected $fillable = ['bezoeker_id', 'kenteken', 'omschrijving', 'verkoopwaarde', 'inkoopwaarde'];
+    protected $fillable = ['kenteken', 'omschrijving', 'verkoopwaarde', 'inkoopwaarde'];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

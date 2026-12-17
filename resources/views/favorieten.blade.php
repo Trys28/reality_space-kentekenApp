@@ -4,7 +4,7 @@
 
 @section('inhoud')
 <h1>Je favorieten</h1>
-<p class="intro">Bewaard op dit apparaat, zonder account. Bedragen zijn van het moment van opslaan.</p>
+<p class="intro">Bewaard in je account. Bedragen zijn van het moment van opslaan.</p>
 
 @forelse ($favorieten as $f)
     <div class="favoriet">
