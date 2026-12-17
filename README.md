@@ -20,7 +20,7 @@ Bezoekers kunnen auto's als favoriet bewaren zonder account. Alle percentages va
 
 ## Installatie
 
-**Nodig:** PHP 8.2 of hoger (bijvoorbeeld via XAMPP) en Composer (https://getcomposer.org). Zet in `php.ini` deze extensies aan: `pdo_sqlite`, `sqlite3`, `zip`, `fileinfo`, `openssl`, `mbstring` en `curl`.
+**Nodig:** PHP 8.2 of hoger (bijvoorbeeld via XAMPP) en [Composer](https://getcomposer.org). Zet in `php.ini` deze extensies aan: `pdo_sqlite`, `sqlite3`, `zip`, `fileinfo`, `openssl`, `mbstring` en `curl`.
 
 ```bash
 git clone https://github.com/Trys28/reality_space-kentekenApp.git
@@ -34,6 +34,6 @@ php artisan serve
 
 Open daarna http://127.0.0.1:8000.
 
-Optioneel: vraag een gratis app-token aan op opendata.rdw.nl en zet het in `RDW_APP_TOKEN` in `.env` voor hogere limieten.
+Optioneel: vraag een gratis app-token aan op [opendata.rdw.nl](https://opendata.rdw.nl) en zet het in `RDW_APP_TOKEN` in `.env` voor hogere limieten.
 
 Tests draaien: `php artisan test`
