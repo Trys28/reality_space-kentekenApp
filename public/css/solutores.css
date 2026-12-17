@@ -123,6 +123,16 @@ main { flex: 1 0 auto; padding: 2.5rem 0 3rem; }
 .resultaat-kop h1 { margin: 0; }
 .sub { color: var(--tekst-zacht); margin: .2rem 0 0; }
 .waarden { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+/* Foto links, waarden rechts; op smalle schermen onder elkaar. */
+.overzicht { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.overzicht .waarden { grid-template-columns: 1fr; margin: 0; }
+.overzicht .waarde-kaart { display: flex; flex-direction: column; justify-content: center; }
+.overzicht .fout { margin: 0; align-self: start; }
+.autofoto { margin: 0; background: #fff; border: 1px solid var(--lijn); border-radius: var(--rond); overflow: hidden; }
+.autofoto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--lijn); }
+.autofoto figcaption { color: var(--tekst-zacht); font-size: .85rem; padding: .6rem .9rem; }
+.autofoto-leeg { height: 100%; min-height: 13rem; display: grid; place-content: center; justify-items: center; gap: .6rem; color: var(--tekst-zacht); }
+.autofoto-leeg p { margin: 0; }
 .waarde-kaart { background: var(--nacht); color: #fff; border-radius: var(--rond); padding: 1.4rem 1.6rem; }
 .waarde-kaart.accent { background: linear-gradient(135deg, var(--blauw), var(--paars)); }
 .waarde-kaart h2 { color: #c9d3f5; font-weight: 600; font-size: 1rem; }
@@ -162,6 +172,7 @@ main { flex: 1 0 auto; padding: 2.5rem 0 3rem; }
     .account-naam { padding-left: .8rem; }
 }
 @media (max-width: 560px) {
+    .favoriet-gast { text-align: left; }
     .merk img { height: 48px; }
     .bedrag { font-size: 2rem; }
 }

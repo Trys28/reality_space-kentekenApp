@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AutoFoto;
 use App\Services\Kenteken;
 use App\Services\RdwService;
 use App\Services\Waardebepaling;
@@ -30,7 +31,7 @@ class KentekenController extends Controller
         return redirect()->route('kenteken.toon', $kenteken);
     }
 
-    public function toon(Request $request, string $kenteken, RdwService $rdw, Waardebepaling $waarde)
+    public function toon(Request $request, string $kenteken, RdwService $rdw, Waardebepaling $waarde, AutoFoto $autoFoto)
     {
         $kenteken = Kenteken::normaliseer($kenteken);
         abort_unless(Kenteken::isGeldig($kenteken), 404);
@@ -51,6 +52,7 @@ class KentekenController extends Controller
         return view('resultaat', [
             'kenteken' => $kenteken,
             'v' => $voertuig,
+            'foto' => $autoFoto->zoek($voertuig['merk'] ?? null, $voertuig['handelsbenaming'] ?? null),
             'brandstof' => Waardebepaling::brandstofType($voertuig['brandstoffen']),
             'schatting' => $waarde->bereken($voertuig),
             'isFavoriet' => (bool) $request->user()?->favorieten()->where('kenteken', $kenteken)->exists(),

@@ -31,6 +31,23 @@
     @endauth
 </section>
 
+<div class="overzicht">
+<figure class="autofoto">
+    @if ($foto)
+        <img src="{{ $foto['url'] }}" alt="Voorbeeldfoto van een {{ $model ?: 'auto' }}" loading="lazy" width="800" height="450">
+        <figcaption>Voorbeeldfoto via Wikipedia (<a href="{{ $foto['pagina'] }}" target="_blank" rel="noopener">{{ $foto['titel'] }}</a>).
+            Kleur, bouwjaar en uitvoering kunnen afwijken.</figcaption>
+    @else
+        <div class="autofoto-leeg">
+            <svg viewBox="0 0 64 32" width="96" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 24H6a2 2 0 0 1-2-2v-5a3 3 0 0 1 2.4-2.9L17 12l7-7a4 4 0 0 1 2.8-1.2H38a5 5 0 0 1 3.6 1.5L48 12l8 1.8a5 5 0 0 1 4 4.9V22a2 2 0 0 1-2 2h-4M21 24h22M18 12h29M32 4v8"/>
+                <circle cx="16" cy="24" r="5"/><circle cx="48" cy="24" r="5"/>
+            </svg>
+            <p>Geen voorbeeldfoto gevonden</p>
+        </div>
+    @endif
+</figure>
+
 @if ($schatting)
 <section class="waarden">
     <div class="waarde-kaart">
@@ -44,7 +61,12 @@
         <p class="bereik">wat Solutores ongeveer zou bieden</p>
     </div>
 </section>
+@else
+<p class="fout">Voor dit voertuig heeft de RDW geen catalogusprijs of bouwdatum, dus we kunnen geen waarde schatten.</p>
+@endif
+</div>
 
+@if ($schatting)
 <section class="kaart">
     <h2>Zo komen we eraan</h2>
     <table class="berekening">
@@ -60,8 +82,6 @@
     </table>
     <p class="klein"><a href="{{ route('uitleg') }}">Meer over hoe wij rekenen</a></p>
 </section>
-@else
-<p class="fout">Voor dit voertuig heeft de RDW geen catalogusprijs of bouwdatum, dus we kunnen geen waarde schatten.</p>
 @endif
 
 <section class="kaart">
