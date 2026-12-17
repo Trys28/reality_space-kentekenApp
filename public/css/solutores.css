@@ -18,6 +18,9 @@
 * { box-sizing: border-box; }
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
     color: var(--tekst);
     background: var(--achtergrond);
@@ -36,14 +39,18 @@ h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
             -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 62%, transparent 100%);
                     mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 62%, transparent 100%); }
 .menu { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; }
-.menu a, .menu button { color: #c9d3f5; text-decoration: none; padding: .45rem .8rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
-.menu button { border: 0; background: transparent; font-family: inherit; line-height: inherit; cursor: pointer; }
-.menu a:hover, .menu button:hover { color: #fff; background: var(--nacht-2); }
-.menu a.actief { color: #fff; background: var(--nacht-2); box-shadow: inset 0 0 0 1px #2a3a78; }
-.menu-naam { color: #fff; font-size: .95rem; padding: .45rem .4rem .45rem .8rem; max-width: 12rem;
-             overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu a, .account a { color: #c9d3f5; text-decoration: none; padding: .45rem .8rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+.menu a:hover, .account a:hover { color: #fff; background: var(--nacht-2); }
+.menu a.actief, .account a.actief { color: #fff; background: var(--nacht-2); box-shadow: inset 0 0 0 1px #2a3a78; }
+.kop-rechts { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
+.account { display: flex; align-items: center; gap: .3rem; border-left: 1px solid #34447f; padding-left: 1rem; }
+.account-naam { color: #9aa7d4; font-size: .95rem; margin-right: 1.8rem; max-width: 14rem;
+                overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uitloggen { border: 0; background: transparent; color: #c9d3f5; font: inherit; font-weight: 600; font-size: .95rem;
+             padding: .45rem 0; cursor: pointer; }
+.uitloggen:hover, .uitloggen:focus-visible { color: #ff5c7a; }
 
-main { padding: 2.5rem 0 3rem; min-height: 60vh; }
+main { flex: 1 0 auto; padding: 2.5rem 0 3rem; }
 
 /* Held */
 .held { background: radial-gradient(120% 140% at 0% 0%, #10306f 0%, var(--nacht) 55%, #1d0b52 100%);
@@ -69,7 +76,7 @@ main { padding: 2.5rem 0 3rem; min-height: 60vh; }
         background: var(--verloop); padding: .8rem 1.4rem; border-radius: 999px; text-decoration: none; }
 .knop:hover { filter: brightness(1.1); }
 .knop:disabled { color: var(--tekst-zacht); box-shadow: inset 0 0 0 2px var(--lijn); cursor: not-allowed; filter: none; }
-.knop:focus-visible, .menu button:focus-visible, a:focus-visible { outline: 3px solid var(--cyaan); outline-offset: 2px; }
+.knop:focus-visible, .uitloggen:focus-visible, a:focus-visible { outline: 3px solid var(--cyaan); outline-offset: 2px; }
 .knop-rand { background: #fff; color: var(--blauw); box-shadow: inset 0 0 0 2px var(--blauw); }
 .knop-klein { padding: .45rem .9rem; font-size: .9rem; }
 .fout { color: var(--rood); background: #fdecef; border-radius: 10px; padding: .7rem 1rem; font-weight: 600; }
@@ -137,6 +144,12 @@ main { padding: 2.5rem 0 3rem; min-height: 60vh; }
 .voet a { color: var(--cyaan); }
 .voet p { margin: .2rem 0; }
 
+@media (max-width: 860px) {
+    /* Accountdeel onder de tabs: geen scheidingslijn, wel links uitgelijnd met de tabs. */
+    .kop-rechts { flex-direction: column; align-items: flex-start; gap: .2rem; }
+    .account { border-left: 0; padding-left: 0; }
+    .account-naam { padding-left: .8rem; }
+}
 @media (max-width: 560px) {
     .merk img { height: 48px; }
     .bedrag { font-size: 2rem; }

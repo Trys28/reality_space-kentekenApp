@@ -13,23 +13,27 @@
             <a href="{{ route('home') }}" class="merk" aria-label="Solutores, naar de startpagina">
                 <img src="{{ asset('images/logo-kop.png') }}" alt="Solutores Software Developers">
             </a>
-            <nav class="menu">
-                <a href="{{ route('home') }}" @class(['actief' => request()->routeIs('home', 'kenteken.*')])>Kentekencheck</a>
-                @auth
-                    <a href="{{ route('favorieten') }}" @class(['actief' => request()->routeIs('favorieten')])>Favorieten</a>
-                @endauth
-                <a href="{{ route('uitleg') }}" @class(['actief' => request()->routeIs('uitleg')])>Hoe wij rekenen</a>
-                @auth
-                    <span class="menu-naam" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit">Uitloggen</button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" @class(['actief' => request()->routeIs('login')])>Inloggen</a>
-                    <a href="{{ route('register') }}" @class(['actief' => request()->routeIs('register')])>Registreren</a>
-                @endauth
-            </nav>
+            <div class="kop-rechts">
+                <nav class="menu" aria-label="Hoofdmenu">
+                    <a href="{{ route('home') }}" @class(['actief' => request()->routeIs('home', 'kenteken.*')])>Kentekencheck</a>
+                    @auth
+                        <a href="{{ route('favorieten') }}" @class(['actief' => request()->routeIs('favorieten')])>Favorieten</a>
+                    @endauth
+                    <a href="{{ route('uitleg') }}" @class(['actief' => request()->routeIs('uitleg')])>Hoe wij rekenen</a>
+                </nav>
+                <div class="account">
+                    @auth
+                        <span class="account-naam" title="{{ auth()->user()->name }}">Hallo {{ auth()->user()->name }}</span>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="uitloggen">Uitloggen</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" @class(['actief' => request()->routeIs('login')])>Inloggen</a>
+                        <a href="{{ route('register') }}" @class(['actief' => request()->routeIs('register')])>Registreren</a>
+                    @endauth
+                </div>
+            </div>
         </div>
     </header>
 
