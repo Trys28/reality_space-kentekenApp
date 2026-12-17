@@ -1,44 +1,39 @@
 # Solutores Kentekencheck
 
-Een kleine Laravel-webapp voor Solutores: vul een Nederlands kenteken in, de app haalt de
-voertuiggegevens op bij de RDW (Open Data) en schat de **verkoopwaarde** en de **inkoopwaarde**.
+<p align="center">
+  <img src="public/images/logo.png" alt="Solutores Software Developers" width="420">
+</p>
 
-## Functies
-- Kenteken zoeken (met of zonder streepjes) via RDW Open Data
-- Voertuiggegevens: merk, model, brandstof, APK, tellerstandoordeel, enz.
-- Waardeschatting met stap-voor-stap uitleg (pagina "Hoe wij rekenen")
-- Favorieten bewaren zonder account (anonieme cookie)
+## Groep
 
-## Installeren
-Je hebt PHP 8.3+ en Composer nodig (bijvoorbeeld via [Laravel Herd](https://herd.laravel.com)). npm is niet nodig.
+- Lid 1 .....
+- Lid 2 .....
+- Lid 3 .....
+
+## Het project
+
+Solutores Kentekencheck is een Nederlandstalige webapplicatie, gebouwd met PHP en Laravel, voor het fictieve bedrijf Solutores. Je vult een Nederlands kenteken in, met of zonder streepjes, en de app haalt de voertuiggegevens live op bij RDW Open Data: merk, model, bouwjaar, brandstof, APK-datum en tellerstandoordeel.
+
+Op basis van die gegevens schat de app twee bedragen. De **verkoopwaarde** gaat uit van de catalogusprijs, met afschrijving op leeftijd en correcties voor onder andere brandstof, tellerstand en APK. De **inkoopwaarde** is wat Solutores zou bieden: de verkoopwaarde min marge en opknapkosten. Elke berekening wordt stap voor stap uitgelegd.
+
+Bezoekers kunnen auto's als favoriet bewaren zonder account. Alle percentages van de formule staan in `config/waardebepaling.php` en zijn eenvoudig aan te passen.
+
+## Installatie
+
+**Nodig:** PHP 8.2 of hoger (bijvoorbeeld via XAMPP) en Composer (https://getcomposer.org). Zet in `php.ini` deze extensies aan: `pdo_sqlite`, `sqlite3`, `zip`, `fileinfo`, `openssl`, `mbstring` en `curl`.
 
 ```bash
+git clone https://github.com/Trys28/reality_space-kentekenApp.git
+cd reality_space-kentekenApp
 composer install
-cp .env.example .env        # Windows: copy .env.example .env
+cp .env.example .env          # Windows: copy .env.example .env
 php artisan key:generate
-php artisan migrate         # maakt database/database.sqlite aan
+php artisan migrate           # maakt database/database.sqlite aan (kies "yes")
 php artisan serve
 ```
-Open daarna http://localhost:8000.
 
-Optioneel: zet een gratis app-token van opendata.rdw.nl in `RDW_APP_TOKEN` in `.env` voor hogere limieten.
+Open daarna http://127.0.0.1:8000.
 
-## Waar zit wat
-| Onderdeel | Bestand |
-|---|---|
-| Routes | `routes/web.php` |
-| RDW-koppeling | `app/Services/RdwService.php`, `config/rdw.php` |
-| Waardeformule | `app/Services/Waardebepaling.php` |
-| **Instellingen formule** | `config/waardebepaling.php` |
-| Kenteken opmaak/controle | `app/Services/Kenteken.php` |
-| Pagina's | `resources/views/` |
-| Huisstijl | `public/css/solutores.css`, `public/images/` |
-| Tests | `tests/Feature/KentekenTest.php` (`php artisan test`) |
+Optioneel: vraag een gratis app-token aan op opendata.rdw.nl en zet het in `RDW_APP_TOKEN` in `.env` voor hogere limieten.
 
-## De formule in het kort
-1. Start met de catalogusprijs uit de RDW.
-2. Afschrijving: 20% het eerste jaar, 12% per jaar t/m jaar 5, daarna 8% per jaar (minimaal 5% of € 500).
-3. Correcties voor brandstof, tellerstandoordeel, verlopen APK, open terugroepactie en ex-taxi.
-4. Inkoopwaarde = verkoopwaarde − 18% marge − € 350 opknapkosten.
-
-Alle percentages staan in `config/waardebepaling.php` en zijn makkelijk aan te passen.
+Tests draaien: `php artisan test`
