@@ -83,9 +83,11 @@ class AccountTest extends TestCase
         $this->get('/inloggen?kenteken=GZ999X')->assertOk();
         $this->post('/inloggen', ['email' => $user->email, 'password' => 'password'])->assertRedirect('/kenteken/GZ999X');
         $this->assertAuthenticatedAs($user);
+        $this->get('/')->assertSee('Weet je zeker dat je wilt uitloggen?');
 
         $this->post('/uitloggen')->assertRedirect('/');
         $this->assertGuest();
+        $this->get('/')->assertDontSee('Weet je zeker dat je wilt uitloggen?');
     }
 
     public function test_te_veel_inlogpogingen_worden_geblokkeerd(): void

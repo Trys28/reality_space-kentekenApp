@@ -11,6 +11,7 @@
     --lijn: #e3e7f1;
     --achtergrond: #f5f7fc;
     --rood: #c62f4a;
+    --rood-knop: #d9304f;
     --geel: #f7c600;
     --nl-blauw: #003399;
     --rond: 14px;
@@ -44,11 +45,11 @@ h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
 .menu a.actief, .account a.actief { color: #fff; background: var(--nacht-2); box-shadow: inset 0 0 0 1px #2a3a78; }
 .kop-rechts { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
 .account { display: flex; align-items: center; gap: .3rem; border-left: 1px solid #34447f; padding-left: 1rem; }
-.account-naam { color: #9aa7d4; font-size: .95rem; margin-right: 1.8rem; max-width: 14rem;
+.account-naam { color: #9aa7d4; font-weight: 600; font-size: .95rem; margin-right: 1.2rem; max-width: 14rem;
                 overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.uitloggen { border: 0; background: transparent; color: #c9d3f5; font: inherit; font-weight: 600; font-size: .95rem;
-             padding: .45rem 0; cursor: pointer; }
-.uitloggen:hover, .uitloggen:focus-visible { color: #ff5c7a; }
+.uitloggen { border: 0; border-radius: 999px; background: var(--nacht-2); box-shadow: inset 0 0 0 1px #2a3a78; color: #fff;
+             font: inherit; font-weight: 600; font-size: .95rem; padding: .45rem 1rem; cursor: pointer; transition: background .15s; }
+.uitloggen:hover, .uitloggen:focus-visible { background: var(--rood-knop); box-shadow: none; }
 
 main { flex: 1 0 auto; padding: 2.5rem 0 3rem; }
 
@@ -96,6 +97,16 @@ main { flex: 1 0 auto; padding: 2.5rem 0 3rem; }
 .veld-fout { color: var(--rood); font-size: .9rem; font-weight: 600; margin: .3rem 0 0; }
 .vinkje { display: flex; align-items: center; gap: .5rem; }
 .vinkje input { width: 1.1rem; height: 1.1rem; accent-color: var(--blauw); }
+
+/* Bevestigingsvenster */
+.knop-rood { background: var(--rood-knop); }
+.venster { border: 0; border-radius: var(--rond); padding: 0; width: min(28rem, 100% - 2.5rem); color: var(--tekst);
+           background: #fff; box-shadow: 0 24px 60px rgba(5, 11, 36, .45); }
+.venster::backdrop { background: rgba(5, 11, 36, .65); }
+.venster-inhoud { padding: 1.6rem; }
+.venster h2 { font-size: 1.3rem; line-height: 1.3; }
+.waarschuwing { background: #fff8e0; border-left: 4px solid var(--geel); border-radius: 8px; padding: .7rem 1rem; margin: .8rem 0 1.3rem; }
+.venster-knoppen { display: flex; gap: .7rem; justify-content: flex-end; flex-wrap: wrap; }
 
 /* Stappen */
 .stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.6rem; }

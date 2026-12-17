@@ -24,7 +24,7 @@
                 <div class="account">
                     @auth
                         <span class="account-naam" title="{{ auth()->user()->name }}">Hallo {{ auth()->user()->name }}</span>
-                        <form method="POST" action="{{ route('logout') }}">
+                        <form method="POST" action="{{ route('logout') }}" id="uitlog-formulier">
                             @csrf
                             <button type="submit" class="uitloggen">Uitloggen</button>
                         </form>
@@ -52,5 +52,36 @@
             <p>&copy; {{ date('Y') }} Solutores · Software Developers</p>
         </div>
     </footer>
+
+    @auth
+        {{-- Zonder JavaScript logt de knop in de kop direct uit. --}}
+        <dialog class="venster" id="uitlog-venster" aria-labelledby="uitlog-titel" aria-describedby="uitlog-waarschuwing">
+            <div class="venster-inhoud">
+                <h2 id="uitlog-titel">Weet je zeker dat je wilt uitloggen?</h2>
+                <p class="waarschuwing" id="uitlog-waarschuwing"><strong>Let op:</strong> bewaar je e-mailadres en wachtwoord goed.
+                    Er is nog geen 'wachtwoord vergeten'-optie, dus als je ze kwijtraakt, krijg je je account moeilijk terug.</p>
+                <div class="venster-knoppen">
+                    <button type="button" class="knop knop-rand" id="uitlog-annuleren" autofocus>Annuleren</button>
+                    <button type="submit" class="knop knop-rood" id="uitlog-bevestigen" form="uitlog-formulier">Ja, uitloggen</button>
+                </div>
+            </div>
+        </dialog>
+        <script>
+            (() => {
+                const venster = document.getElementById('uitlog-venster');
+                const bevestigen = document.getElementById('uitlog-bevestigen');
+                if (! venster.showModal) return;
+
+                document.getElementById('uitlog-formulier').addEventListener('submit', (e) => {
+                    if (e.submitter === bevestigen) return;
+                    e.preventDefault();
+                    venster.showModal();
+                });
+                document.getElementById('uitlog-annuleren').addEventListener('click', () => venster.close());
+                // Een klik op het venster zelf (niet op de inhoud) is een klik op de achtergrond.
+                venster.addEventListener('click', (e) => { if (e.target === venster) venster.close(); });
+            })();
+        </script>
+    @endauth
 </body>
 </html>
